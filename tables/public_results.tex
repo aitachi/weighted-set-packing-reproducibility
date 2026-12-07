@@ -1,0 +1,22 @@
+Table~\ref{tab:cats} compares all six rankings on the twelve public files. The value--degree rule improved from a 15.67\% mean gap after greedy construction to 10.26\% after search. For the typed model the same stages reduced the gap from 27.84\% to 14.81\%. Search narrowed the difference without eliminating it in the pooled results.
+\begin{table}[htbp]\caption{Public auctions. Quality columns give mean percentage gaps to the certified optimum. Time is the median over all recorded instance evaluations through the 32-proposal search, including feasibility checks; learned rankings include eight adaptation seeds per instance.}\label{tab:cats}\centering
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule Ranking & Greedy & Repair & Search & Time (ms)\\\midrule
+TOFR pretrained & 27.84 & 22.41 & 14.81 & 11.4\\
+GOAL tuned & 25.43 & 21.27 & 14.38 & 62.5\\
+GOAL frozen & 27.56 & 22.13 & 15.13 & 62.3\\
+GOAL random init. & 20.17 & 16.10 & 11.40 & 62.3\\
+TOFR random init. & 24.11 & 20.11 & 14.22 & 11.3\\
+Value/degree & 15.67 & 13.75 & 10.26 & 8.8\\
+\bottomrule\end{tabular}\end{table}
+Table~\ref{tab:distribution} separates these results by public bid distribution. Relative to the value--degree rule, the typed ranking improved the mean search gap by 1.73 percentage points on regions and increased it by 12.62 points on scheduling (differences computed before rounding). Each contrast describes three fixed files; the eight adaptation seeds are repeated evaluations on each file.
+\begin{table}[htbp]\centering
+\caption{Mean optimality gap (\%) after search in each public auction distribution. Each of three instances per row receives equal weight.}
+\label{tab:distribution}
+\begin{tabular}{lrrr}\toprule Distribution & Typed & Tuned GOAL & Value/degree\\\midrule
+Arbitrary & 16.88 & 16.64 & 14.53 \\
+Paths & 11.58 & 10.61 & 6.62 \\
+Regions & 14.18 & 15.67 & 15.91 \\
+Scheduling & 16.61 & 14.60 & 3.98 \\
+\bottomrule\end{tabular}
+\end{table}
+

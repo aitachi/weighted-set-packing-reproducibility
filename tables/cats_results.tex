@@ -1,0 +1,13 @@
+\subsection{Public auction instances}
+We additionally tested 12 full instances from the Combinatorial Auction Test Suite distributed by \citet{andrade2015wdp}. We took the three published files with nominally 400 bids and 50 goods from each of the arbitrary, paths, regions, and scheduling distributions. Dummy goods preserve bidder-level exclusion. Prices were converted to exact scaled integers for both decoding and reference solvers. For neural input only, prices were scaled to median 65. The models used the checkpoints selected on the generated auction validation set.
+The tightest classical bounds and best incumbents agree on 12 of the 12 instances.
+Table~\ref{tab:cats} reports mean shortfall to the tightest upper bound and median end-to-end time.
+\begin{table}[t]\caption{Public auctions. Quality columns give mean percentage gaps to the certified optimum. Time is the median over all recorded instance evaluations through the 32-proposal search, including feasibility checks; learned rankings include eight adaptation seeds per instance.}\label{tab:cats}\centering
+\begin{tabular}{lrrrr}\toprule Ranking & Greedy & Repair & Search & Time (ms)\\\midrule
+TOFR pretrained & 27.84 & 22.41 & 14.81 & 11.4\\
+GOAL tuned & 25.43 & 21.27 & 14.38 & 62.5\\
+GOAL frozen & 27.56 & 22.13 & 15.13 & 62.3\\
+GOAL random init. & 20.17 & 16.10 & 11.40 & 62.3\\
+TOFR random init. & 24.11 & 20.11 & 14.22 & 11.3\\
+Value/degree & 15.67 & 13.75 & 10.26 & 8.8\\
+\bottomrule\end{tabular}\end{table}
